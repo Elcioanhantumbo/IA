@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detecção de Qualidade da Água</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007BFF;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            padding: 10px 15px;
+            margin-top: 20px;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .prediction {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #28a745;
+        }
+        .form-prediction { 
+            display: flex; 
+            justify-content: space-between; 
+        } 
+        .prediction-container { 
+            margin-left: 20px; 
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Detecção de Qualidade da Água</h1>
+        <form action="/predict_data" method="post">
+            <label for="lat_gis">Latitude GIS:</label>
+            <input type="number" step="0.000001" id="lat_gis" name="lat_gis" required>
+
+            <label for="long_gis">Longitude GIS:</label>
+            <input type="number" step="0.000001" id="long_gis" name="long_gis" required>
+
+            <label for="gwl">Nível da Água Subterrânea (GWL):</label>
+            <input type="number" step="0.01" id="gwl" name="gwl" required>
+
+            <label for="pH">pH:</label>
+            <input type="number" step="0.01" id="pH" name="pH" required>
+
+            <label for="E.C">Condutividade Elétrica (E.C):</label>
+            <input type="number" step="0.01" id="E.C" name="E.C" required>
+
+            <label for="TDS">Sólidos Totais Dissolvidos (TDS):</label>
+            <input type="number" step="0.01" id="TDS" name="TDS" required>
+
+            <label for="CO3">Carbonato (CO3):</label>
+            <input type="number" step="0.01" id="CO3" name="CO3" required>
+
+            <label for="HCO3">Bicarbonato (HCO3):</label>
+            <input type="number" step="0.01" id="HCO3" name="HCO3" required>
+
+            <label for="Cl">Cloreto (Cl):</label>
+            <input type="number" step="0.01" id="Cl" name="Cl" required>
+
+            <label for="F">Fluoreto (F):</label>
+            <input type="number" step="0.01" id="F" name="F" required>
+
+            <label for="NO3">Nitrato (NO3):</label>
+            <input type="number" step="0.01" id="NO3" name="NO3" required>
+
+            <label for="SO4">Sulfato (SO4):</label>
+            <input type="number" step="0.01" id="SO4" name="SO4" required>
+
+            <label for="Na">Sódio (Na):</label>
+            <input type="number" step="0.01" id="Na" name="Na" required>
+
+            <label for="K">Potássio (K):</label>
+            <input type="number" step="0.01" id="K" name="K" required>
+
+            <label for="Ca">Cálcio (Ca):</label>
+            <input type="number" step="0.01" id="Ca" name="Ca" required>
+
+            <label for="Mg">Magnésio (Mg):</label>
+            <input type="number" step="0.01" id="Mg" name="Mg" required>
+
+            <label for="T.H">Dureza Total (T.H):</label>
+            <input type="number" step="0.01" id="T.H" name="T.H" required>
+
+            <label for="SAR">Razão de Adsorção de Sódio (SAR):</label>
+            <input type="number" step="0.01" id="SAR" name="SAR" required>
+
+            <label for="RSC_L">Resíduo de Carbonato de Sódio (RSC_L):</label>
+            <input type="number" step="0.01" id="RSC_L" name="RSC_L" required>
+
+            <input type="submit" value="Analisar">
+        </form>
+        <div class="prediction-container"> 
+            {% if prediction_text %} 
+            <div class="prediction"> 
+                <h2>{{ prediction_text }}</h2>
+         </div>
+          {% endif %}
+    </div>
+</body>
+</html>
